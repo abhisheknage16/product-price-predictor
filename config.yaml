@@ -1,0 +1,49 @@
+# Product Price Tracker Configuration
+# Save as config.yaml in the project root
+
+database:
+  path: data/products.db
+  backup_path: data/price_history
+
+logging:
+  level: INFO
+  log_file: logs/app.log
+
+scheduler:
+  check_interval_hours: 6     # How often to check all products (in hours)
+  max_workers: 5              # Concurrent scraping threads (be gentle!)
+
+scraper:
+  request_timeout: 30         # Seconds to wait for page load
+  max_retries: 3              # Retry failed requests
+  rate_limit_delay: 2         # Seconds delay between requests to same domain
+  use_playwright: true       # Set to true for headless browser fallback (requires 'playwright install')
+
+alerts:
+  price_drop_threshold_percent: 5      # Notify if price drops by more than this %
+  price_increase_threshold_percent: 10 # Notify if price increases by more than this %
+  significant_change_percent: 15       # Extra alert for very big changes
+
+email:
+  enabled: true                      # Set to true to enable email alerts
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+  sender_email: your-email@gmail.com  # Replace with your email
+  sender_password: your-app-password  # Use App Password if using Gmail
+  recipient_emails:
+    - your-email@gmail.com            # Where to send alerts (can add multiple)
+  subject_prefix: "[Price Alert] "
+
+telegram:
+  enabled: false                      # Set to true to enable Telegram alerts
+  bot_token: ""                       # Your bot token from @BotFather
+  chat_id: ""                         # Your chat ID (can get from @userinfobot)
+
+pushbullet:
+  enabled: false                      # Set to true to enable Pushbullet alerts
+  api_key: ""                         # Your Pushbullet Access Token from https://www.pushbullet.com/#settings
+
+# Optional: Web dashboard settings (Streamlit)
+dashboard:
+  port: 8501
+  host: localhost

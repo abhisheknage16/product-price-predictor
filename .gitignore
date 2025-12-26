@@ -1,0 +1,40 @@
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# Python cache/files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Database & logs (never commit these!)
+data/products.db
+data/
+logs/
+*.log
+
+# Secrets & config with credentials
+.env
+config.yaml  # Contains notification secrets — keep private!
+
+# IDE/Editor files
+.idea/
+.vscode/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit secrets (if any)
+.streamlit/secrets.toml
+
+# Other
+*.egg-info/
+dist/
+build/
