@@ -280,7 +280,3 @@ For issues and questions:
 - All contributors and users
 
 ---
-
-**Happy Price Tracking! 🎉**
-
-Made with ❤️ for smart shoppers
